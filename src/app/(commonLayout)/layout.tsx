@@ -1,12 +1,12 @@
+import PublicFooter from "@/components/shared/PublicFooter";
 import PublicNavbar from "@/components/shared/PublicNavbar";
-import { Button } from "@/components/ui/button";
 
 const CommonLayout = ({ children }: { children: React.ReactNode }) => {
     return (
         <div>
-            <Button />
             <PublicNavbar />
-            {children}
+            <main className="min-h-screen">{children}</main>
+            <PublicFooter />
         </div>
     )
 }
