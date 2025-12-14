@@ -8,9 +8,9 @@ import Link from "next/link";
 import { useActionState } from "react";
 
 const LoginForm = () => {
+    console.log("Hello");
 
     const [state, formAction, isPending] = useActionState(loginUser, null)
-
     return (
         <form action={formAction}>
             <FieldGroup>
