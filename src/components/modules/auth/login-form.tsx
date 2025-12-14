@@ -1,10 +1,18 @@
+"use client"
+
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { loginUser } from "@/services/auth/loginUser";
+import Link from "next/link";
+import { useActionState } from "react";
 
 const LoginForm = () => {
+
+    const [state, formAction, isPending] = useActionState(loginUser, null)
+
     return (
-        <form>
+        <form action={formAction}>
             <FieldGroup>
                 <Field>
                     <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -13,7 +21,7 @@ const LoginForm = () => {
                         name="email"
                         type="email"
                         placeholder="m@example.com"
-                    //   required
+                        required
                     />
 
                 </Field>
@@ -24,7 +32,7 @@ const LoginForm = () => {
                         name="password"
                         type="password"
                         placeholder="Enter your password"
-                    //   required
+                        required
                     />
                 </Field>
                 <FieldGroup className="mt-4">
@@ -33,9 +41,9 @@ const LoginForm = () => {
 
                         <FieldDescription className="px-6 text-center">
                             Don&apos;t have an account?{" "}
-                            <a href="/register" className="text-blue-600 hover:underline">
+                            <Link href="/register" className="text-blue-600 hover:underline">
                                 Sign up
-                            </a>
+                            </Link>
                         </FieldDescription>
                         <FieldDescription className="px-6 text-center">
                             <a
